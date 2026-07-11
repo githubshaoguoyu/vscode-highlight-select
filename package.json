@@ -1,0 +1,94 @@
+{
+  "name": "highlight-select",
+  "displayName": "Highlight Select",
+  "description": "选中相同内容时，在 overview 标尺与编辑器内高亮所有出现位置，无内置数量限制。",
+  "version": "0.0.1",
+  "publisher": "NihaoShao",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/githubshaoguoyu/vscode-highlight-select.git"
+  },
+  "bugs": {
+    "url": "https://github.com/githubshaoguoyu/vscode-highlight-select/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "highlightSelect.toggle",
+        "title": "Highlight Select: Toggle Enable"
+      }
+    ],
+    "configuration": {
+      "title": "Highlight Select",
+      "properties": {
+        "highlightSelect.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "总开关。关闭后不再高亮选中内容的其他出现位置。"
+        },
+        "highlightSelect.maxMatches": {
+          "type": "number",
+          "default": 2000,
+          "minimum": 0,
+          "description": "单个选中文本最多高亮的匹配数量。超过此值后按 overLimitBehavior 处理。设为 0 表示不限制（仍受性能影响）。"
+        },
+        "highlightSelect.overLimitBehavior": {
+          "type": "string",
+          "enum": [
+            "rulerOnly",
+            "truncate",
+            "none"
+          ],
+          "enumDescriptions": [
+            "只在 overview 标尺显示，编辑器内不画底色（默认）",
+            "截断到前 N 个，编辑器与标尺都只显示前 N 个",
+            "完全不显示"
+          ],
+          "default": "rulerOnly",
+          "description": "匹配数量超过 maxMatches 时的处理方式。"
+        },
+        "highlightSelect.editorColor": {
+          "type": "string",
+          "default": "",
+          "description": "编辑器内高亮的底色（CSS 颜色）。留空则使用主题色 editor.selectionHighlightBackground。"
+        },
+        "highlightSelect.overviewRulerColor": {
+          "type": "string",
+          "default": "rgba(173, 214, 255, 0.2)",
+          "description": "overview 标尺上标记的颜色（CSS 颜色）。建议使用半透明色以便多个标记叠加时仍可辨识。"
+        },
+        "highlightSelect.caseSensitive": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否区分大小写匹配。"
+        },
+        "highlightSelect.minSelectionLength": {
+          "type": "number",
+          "default": 1,
+          "minimum": 1,
+          "description": "触发高亮所需的最小选中字符数。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.3.0"
+  }
+}
