@@ -5,3 +5,5 @@ out/**/*.map
 tsconfig.json
 .gitignore
 .gitattributes
+build-icon.mjs
+images/icon.svg

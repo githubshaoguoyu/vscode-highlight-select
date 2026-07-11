@@ -2,8 +2,9 @@
   "name": "highlight-select",
   "displayName": "Highlight Select",
   "description": "选中相同内容时，在 overview 标尺与编辑器内高亮所有出现位置，无内置数量限制。",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "NihaoShao",
+  "icon": "images/icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/githubshaoguoyu/vscode-highlight-select.git"
@@ -16,6 +17,22 @@
   },
   "categories": [
     "Other"
+  ],
+  "keywords": [
+    "highlight",
+    "Highlight Select",
+    "selection",
+    "selection highlight",
+    "occurrences",
+    "highlight occurrences",
+    "match",
+    "highlight matches",
+    "same words",
+    "overview ruler",
+    "marker",
+    "decorations",
+    "emphasis",
+    "find"
   ],
   "main": "./out/extension.js",
   "activationEvents": [
@@ -87,6 +104,7 @@
     "watch": "tsc -watch -p ./"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "~2.6.2",
     "@types/node": "^18.19.0",
     "@types/vscode": "^1.80.0",
     "typescript": "^5.3.0"
