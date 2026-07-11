@@ -27,6 +27,15 @@ VSCode 内置的选中高亮（selection highlight）在某个词出现过多时
 | `caseSensitive` | `true` | 是否区分大小写 |
 | `minSelectionLength` | `1` | 触发高亮的最小选中字符数 |
 
+## 从源码构建
+
+```bash
+git clone https://github.com/githubshaoguoyu/vscode-highlight-select.git
+cd vscode-highlight-select
+npm install
+npm run compile
+```
+
 ## 调试
 
-按 `F5` 启动 Extension Development Host，在打开的窗口中选中文本即可看到效果。
+按 `F5` 启动 Extension Development Host（启动时会自动编译），在打开的窗口中选中文本即可看到效果。
